@@ -273,3 +273,142 @@ html[data-ganti-tema]::view-transition-new(root) {
     animation: none;
   }
 }
+
+/* ── Pembuka hero: satu urutan, bukan sekumpulan efek ──────────────────────
+   Dipasang 26 Agustus 2026. Alasan lengkapnya di DESIGN.md; yang perlu ada di
+   sini cuma dua hal yang bakal bikin orang salah sunting.
+
+   PERTAMA -- kenapa hero tidak memakai [data-reveal] seperti section lain.
+   Diukur di situs hidup: animasi `reveal-in` pada <h1> berstatus `running`,
+   tapi opacity sudah 1 dan transform sudah none sejak frame pertama. Sebabnya
+   `Reveal` berjalan di atas animation-timeline: view() -- linimasa GULIR --
+   dan hero sudah sepenuhnya terlihat pada posisi gulir nol, jadi progresnya
+   sudah di ujung sebelum ada yang sempat melihat. Jeda 0.06/0.12/0.18 di hero
+   tidak pernah dimainkan sama sekali. Hero butuh linimasa WAKTU.
+
+   KEDUA -- kenapa ini aman tanpa JavaScript. Animasi CSS berjalan sendiri di
+   peramban mana pun; yang dulu meninggalkan halaman kosong adalah inline style
+   opacity:0 yang DITULIS Motion ke HTML dan cuma bisa dibersihkan oleh JS
+   (riwayatnya di components/reveal.tsx). Beda mekanisme, beda risiko. */
+
+@keyframes terbit-baris {
+  from { transform: translateY(100%); }
+  to   { transform: none; }
+}
+
+@keyframes terbit-halus {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+[data-terbit] {
+  animation: terbit-halus 760ms var(--ease-out-expo) both;
+  animation-delay: var(--terbit-tunda, 0ms);
+}
+
+/*
+  Baris judul terbit dari balik tepi -- TANPA ikut memudar. Itu pembedanya:
+  teks yang memudar terbaca sebagai transisi, teks yang muncul dari balik garis
+  terbaca sebagai tipografi.
+
+  Ruang tambahan di bawah bukan hiasan. --text-display memakai line-height
+  0.95, jadi kotak barisnya LEBIH PENDEK dari glifnya dan overflow:hidden
+  memotong ekor huruf g/p/y -- "Dibangun", "dipakai", "carefully", "ships",
+  keempat baris judul kena. Ruangnya ditambah lalu ditarik balik dengan margin
+  negatif senilai sama, supaya tata letak tidak bergeser satu piksel pun.
+*/
+.terbit-mask {
+  display: block;
+  overflow: hidden;
+  /* Ditarik balik senilai ruang yang ditambahkan di dalam, supaya jarak
+     antar-baris judul persis sama seperti sebelum mask ada. */
+  margin-top: -0.06em;
+  margin-bottom: -0.16em;
+}
+
+.terbit-mask > span {
+  display: block;
+  /*
+    Ruang descender ada DI SINI, bukan di pembungkusnya. Versi pertama
+    menaruhnya di pembungkus dan itu bocor: `translateY(100%)` menghitung 100%
+    dari tinggi span ini, sedangkan yang memotong adalah kotak pembungkus yang
+    sudah 0,22em lebih tinggi. Selisihnya persis jadi celah -- pada frame nol
+    terlihat potongan ekor g/j dan titik menggantung di bawah baris.
+
+    Dengan ruangnya di dalam, tinggi span = tinggi kotak potong, jadi
+    translateY(100%) menaruhnya tepat di luar jangkauan. Ditemukan dengan
+    melihat tangkapan layar frame nol, bukan dari membaca kode.
+  */
+  padding-top: 0.06em;
+  padding-bottom: 0.16em;
+  animation: terbit-baris 1100ms var(--ease-out-expo) both;
+  animation-delay: var(--terbit-tunda, 0ms);
+}
+
+/*
+  Denyut titik status. Mengganti `animate-ping` bawaan Tailwind, yang berdenyut
+  tiap 1 detik dan terbaca mendesak -- selain memang bawaan alat, bukan
+  keputusan. Siklus 3 detik dengan sepertiga terakhir sebagai jeda istirahat:
+  yang membuatnya terbaca tenang justru diamnya, bukan geraknya.
+*/
+@keyframes denyut-status {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  70%  { transform: scale(2.6); opacity: 0; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.denyut {
+  animation: denyut-status 3s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+
+/*
+  Penanda gulir: satu segmen pendek yang menuruni rel, lalu rel kosong lagi.
+
+  Versi pertama memakai scaleY -- tumbuh dari atas, menyusut ke bawah. Secara
+  angka itu juga "turun", tapi dilihat langsung hasilnya seluruh rel menyala
+  teal pekat selama sekitar 650ms tiap siklus. Terlalu berteriak untuk sistem
+  yang memakai aksen sebagai PENANDA, bukan dekorasi. Segmen yang benar-benar
+  berpindah jauh lebih tenang dan lebih terbaca sebagai arah.
+
+  Perpindahannya dinyatakan dalam persen tinggi segmen itu sendiri: -100%
+  menaruhnya tepat di atas rel, 400% tepat di bawahnya (segmen 10px, rel 40px).
+  Kalau tinggi rel berubah, angka 400% ini ikut harus dihitung ulang.
+*/
+@keyframes jejak-gulir {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  22%  { opacity: 1; }
+  74%  { opacity: 1; }
+  100% { transform: translateY(400%);  opacity: 0; }
+}
+
+.jejak {
+  animation: jejak-gulir 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /*
+    Ditangani eksplisit, tidak menumpang aturan sapu-jagat di atas. Aturan itu
+    memangkas durasi jadi 0,01ms dan kebetulan mendarat di keadaan akhir yang
+    terlihat -- tapi "kebetulan benar" bukan jaminan, dan isi hero adalah hal
+    terakhir yang boleh bergantung pada kebetulan.
+  */
+  [data-terbit],
+  .terbit-mask > span {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Keduanya gerak ambien tanpa-henti -- justru jenis yang paling mengganggu
+     saat gerak diminta dikurangi. Dimatikan, bukan dipercepat. */
+  .denyut {
+    animation: none !important;
+    opacity: 0.5 !important;
+  }
+
+  .jejak {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
