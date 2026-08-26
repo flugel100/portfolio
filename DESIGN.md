@@ -32,7 +32,7 @@ Satu urutan yang dibaca dari atas ke bawah — persis urutan mata membaca. Bukan
 sekumpulan elemen yang kebetulan muncul bersamaan.
 
 ```
-   0ms  pil status        pudar + naik 10px
+   0ms  eyebrow           pudar + naik 10px
   90ms  judul baris 1     terbit dari balik garis  ← gerak utama
  190ms  judul baris 2     terbit dari balik garis
  420ms  paragraf          pudar + naik 10px
@@ -47,16 +47,20 @@ tidak ada yang terbaca sebagai disengaja.
 sudah pekat penuh. Ini pembedanya: teks yang memudar terbaca sebagai transisi,
 teks yang terbit dari balik tepi terbaca sebagai tipografi.
 
-## Satu lapis gerak ambien
+## Satu lapis gerak ambien, dan cukup satu
 
-Sesudah urutan pembuka selesai, halaman tidak boleh mati total. Dua hal
-bergerak pelan dan tidak pernah berhenti:
+Sesudah urutan pembuka selesai, halaman tidak boleh mati total. Yang tersisa
+bergerak cuma **penanda gulir** — segmen aksen 10px menuruni rel 40px tiap
+`2,6s`.
 
-- **titik status** — denyut `3s` dengan jeda istirahat di akhir siklus
-- **penanda gulir** — segmen aksen menuruni rel setinggi 40px, `2,6s`
+Awalnya ada dua: titik status di pil hero juga berdenyut `3s`. Pil itu dibuang
+(alasannya di bawah), dan dengan begitu denyutnya ikut hilang. Ternyata itu
+perbaikan, bukan kehilangan — satu benda yang bergerak pelan terbaca sebagai
+halaman yang hidup, dua benda mulai terbaca sebagai halaman yang gelisah.
 
-Keduanya sengaja lambat. `animate-ping` bawaan Tailwind berdenyut tiap `1s` —
-terbaca mendesak, dan itu bawaan alat, bukan keputusan.
+Yang bergerak sengaja lambat. `animate-ping` bawaan Tailwind berdenyut tiap
+`1s`; itu terbaca mendesak, dan lebih penting lagi, itu bawaan alat — bukan
+keputusan.
 
 ## Anti-reference
 
@@ -68,6 +72,27 @@ Bagian yang memaksa keputusan negatif.
   ada kursor kustom, tidak ada preloader dengan angka persen.
 - **Bukan Awwwards 2015**: tidak ada bounce, tidak ada parallax pada hero.
 - **Bukan `animate-*` bawaan Tailwind** dipakai apa adanya.
+- **Bukan pil "available for work" dengan titik berdenyut.** Ini elemen paling
+  banyak disalin di portofolio developer, dan tiga hal salah dengannya:
+  metaforanya pinjaman dari status server, ia klaim tak terperiksa yang
+  berdiri di depan tesis halaman, dan ia satu-satunya elemen yang keluar dari
+  vernakular eyebrow yang dipakai semua section lain. Sempat tayang di sini
+  dan dibuang 26 Agustus 2026 setelah Tor menandainya sendiri.
+
+## Yang menggantikannya, dan kenapa itu bukan sekadar kostum baru
+
+Slot di atas judul sekarang diisi eyebrow biasa — komponen yang sama persis
+dengan yang dipakai section lain — berisi **"Satu proyek dalam satu waktu"**.
+
+Naskahnya ikut diganti, bukan cuma bungkusnya, karena masalahnya memang bukan
+cuma bungkus. "Menerima proyek baru" adalah klaim yang tidak bisa dicek siapa
+pun dan bunyinya sama saja entah Tor sedang kosong atau tenggelam. "Satu
+proyek dalam satu waktu" adalah **kenyataan** — Tor kerja IGD penuh waktu —
+sekaligus menjawab dua pertanyaan berbeda dalam satu kalimat: masih menerima
+kerjaan, dan apakah nanti diurus serius.
+
+Kelangkaan lewat standar, bukan lewat permohonan. Itu juga yang membuatnya
+sejalan dengan tesis judulnya sendiri: teliti.
 
 ## Batas keras yang tidak boleh dilanggar
 

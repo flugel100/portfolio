@@ -20,7 +20,7 @@ export const id = {
   },
 
   hero: {
-    status: "Menerima proyek baru",
+    status: "Satu proyek dalam satu waktu",
     headline: ["Dibangun teliti.", "Diuji sebelum dipakai."],
     lead: "Saya Ali Torihin. Sehari-hari kerja di IGD, sisanya membangun aplikasi Android dan web. Di ruang gawat darurat, mengecek ulang itu bukan buang waktu. Kebiasaan itu terbawa ke cara saya menulis kode.",
     ctaPrimary: "Lihat karya",

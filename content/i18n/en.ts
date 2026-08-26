@@ -27,7 +27,7 @@ export const en: Dict = {
   },
 
   hero: {
-    status: "Available for new work",
+    status: "One project at a time",
     headline: ["Built carefully.", "Tested before it ships."],
     lead: "I'm Ali Torihin. I work in an emergency department; the rest of my time goes into building Android and web applications. In an ER, double-checking is never wasted time. That habit followed me into how I write code.",
     ctaPrimary: "See the work",

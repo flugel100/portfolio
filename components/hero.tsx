@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import type { Dict } from "@/content/i18n";
 import { waLink } from "@/content/site";
-import { Container } from "./section";
+import { Container, Eyebrow } from "./section";
 
 /** Jeda tahapan dinyatakan sekali di sini, bukan disebar sebagai angka ajaib
  *  di tengah markup. Urutannya = urutan mata membaca, dari atas ke bawah. */
@@ -30,23 +30,34 @@ export function Hero({ t }: { t: Dict }) {
             dan hero sudah terlihat penuh pada gulir nol, jadi animasinya
             selesai sebelum sempat terlihat. Hero butuh linimasa waktu.
           */}
-          <p
-            data-terbit=""
-            className="inline-flex items-center gap-2.5 rounded-full border border-line px-3.5 py-1.5 text-xs text-fg-muted"
-          >
-            <span className="relative grid size-2 place-items-center">
-              <span className="denyut absolute size-2 rounded-full bg-accent" />
-              <span className="size-1.5 rounded-full bg-accent" />
-            </span>
-            {t.hero.status}
-          </p>
+          {/*
+            Dulu ini pil ber-radius penuh dengan titik berdenyut -- pola
+            "available for work" yang jadi elemen paling banyak disalin di
+            portofolio developer. Tor menandainya sendiri, dan benar.
+
+            Tiga hal yang salah dengannya, dan cuma satu soal selera:
+            metaforanya pinjaman (titik berdenyut itu bahasa status server,
+            dan HTML statis bilang hal yang sama entah Tor kosong atau
+            tenggelam); ia klaim tak terperiksa yang berdiri DI DEPAN tesis
+            halaman; dan ia satu-satunya elemen yang keluar dari vernakular
+            eyebrow yang dipakai semua section lain -- tepat di tempat paling
+            terlihat.
+
+            Naskahnya ikut berubah, bukan cuma kostumnya. "Satu proyek dalam
+            satu waktu" itu kenyataan (Tor kerja IGD penuh waktu), menjawab
+            "masih terima kerjaan" dan "apa saya diurus serius" sekaligus, dan
+            terbaca sebagai standar kerja alih-alih permohonan.
+          */}
+          <div data-terbit="">
+            <Eyebrow>{t.hero.status}</Eyebrow>
+          </div>
 
           {/*
             Dua baris judul, masing-masing di dalam tepi yang memotong. Tidak
             perlu <br> lagi -- pembungkusnya sudah blok. Baris kedua tetap
             fg-muted seperti sebelumnya.
           */}
-          <h1 className="mt-8 text-display font-semibold text-balance">
+          <h1 className="mt-6 text-display font-semibold text-balance">
             <span className="terbit-mask">
               <span style={tunda(90)}>{t.hero.headline[0]}</span>
             </span>

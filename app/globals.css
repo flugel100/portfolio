@@ -346,22 +346,6 @@ html[data-ganti-tema]::view-transition-new(root) {
 }
 
 /*
-  Denyut titik status. Mengganti `animate-ping` bawaan Tailwind, yang berdenyut
-  tiap 1 detik dan terbaca mendesak -- selain memang bawaan alat, bukan
-  keputusan. Siklus 3 detik dengan sepertiga terakhir sebagai jeda istirahat:
-  yang membuatnya terbaca tenang justru diamnya, bukan geraknya.
-*/
-@keyframes denyut-status {
-  0%   { transform: scale(1);   opacity: 0.5; }
-  70%  { transform: scale(2.6); opacity: 0; }
-  100% { transform: scale(2.6); opacity: 0; }
-}
-
-.denyut {
-  animation: denyut-status 3s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
-}
-
-/*
   Penanda gulir: satu segmen pendek yang menuruni rel, lalu rel kosong lagi.
 
   Versi pertama memakai scaleY -- tumbuh dari atas, menyusut ke bawah. Secara
@@ -399,13 +383,8 @@ html[data-ganti-tema]::view-transition-new(root) {
     transform: none !important;
   }
 
-  /* Keduanya gerak ambien tanpa-henti -- justru jenis yang paling mengganggu
-     saat gerak diminta dikurangi. Dimatikan, bukan dipercepat. */
-  .denyut {
-    animation: none !important;
-    opacity: 0.5 !important;
-  }
-
+  /* Gerak ambien tanpa-henti -- justru jenis yang paling mengganggu saat
+     gerak diminta dikurangi. Dimatikan, bukan dipercepat. */
   .jejak {
     animation: none !important;
     opacity: 1 !important;
