@@ -1,69 +1,77 @@
-# Portofolio — app.flugel.my.id
+# Portfolio — Ali Torihin (flugel100)
 
-Situs portofolio [Ali Torihin](https://app.flugel.my.id) · studio **flugel100**.
-Next.js dengan static export penuh, dua bahasa (Indonesia & Inggris).
+![CI](https://github.com/flugel100/portfolio/actions/workflows/ci.yml/badge.svg)
+![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Next.js](https://img.shields.io/badge/Next.js-16-black)
 
-**Live:** https://app.flugel.my.id
+Situs portofolio Ali Torihin, studio **flugel100**. Next.js dengan
+static export penuh, dua bahasa (Indonesia dan Inggris), tanpa server
+dan tanpa pustaka animasi.
 
----
+> Status: repo publik. Domain lama situs ini sudah tidak berfungsi
+> sejak Desember 2026, jadi situsnya saat ini tidak live di alamat
+> lama. Kode dan isi portofolio tetap utuh di repo ini, menunggu
+> keputusan domain atau hosting baru. Beberapa berkas konfigurasi
+> dan skrip deploy masih menyebut domain lama dan belum diubah,
+> supaya tidak ada klaim alamat baru yang belum diputuskan.
+
+Current version: **0.1.0**.
+
+## Kegunaan
+
+Menampilkan karya dan cara kerja flugel100 dalam dua bahasa:
+hero, tentang, layanan, proses, tumpukan teknologi, galeri karya,
+dan kontak. Lima proyek ditampilkan dari satu sumber data
+(`content/projects.ts`), termasuk demo Jagoan Medis yang bisa
+dicoba langsung di peramban.
+
+## Kemampuan
+
+| Kemampuan | Keterangan |
+| --- | --- |
+| Dua bahasa penuh | Route `/[lang]` (`/id`, `/en`), kamus TypeScript di `content/i18n/`; versi Inggris ditulis ulang, bukan terjemahan kata per kata |
+| Static export | `output: "export"` menghasilkan berkas statis murni, dilayani web server apa adanya tanpa proses Node |
+| Scroll reveal murni CSS | `animation-timeline: view()` di dalam `@supports`; tanpa JavaScript isi tetap tampil |
+| Tema terang/gelap | Pilihan eksplisit dan preferensi sistem, sapuan lingkaran saat berganti |
+| Command palette | Navigasi cepat antarbagian dan proyek |
+| SEO | Data terstruktur schema.org, sitemap dua bahasa, robots, Open Graph |
+| QA terukur | Skrip tangkapan per-viewport dan pemeriksaan kontras dua tema plus `prefers-reduced-motion` |
 
 ## Kenapa dibangun seperti ini
 
-Beberapa keputusan di repo ini diambil karena pengukuran, bukan preferensi.
-Ringkasnya di bawah; penalarannya lengkap ada di komentar kode dan
+Beberapa keputusan diambil karena pengukuran, bukan preferensi.
+Penalaran lengkap ada di komentar kode dan
 [`docs/session-log.md`](docs/session-log.md).
 
-### Static export, bukan server
+Static export dipilih karena isi situs jarang berubah. Server hanya
+menambah hal yang bisa rusak, sedangkan berkas statis praktis tidak
+bisa down dan nol biaya operasional.
 
-`output: "export"` menghasilkan berkas statis murni yang dilayani nginx apa
-adanya. Tidak ada proses Node yang harus dijaga hidup, nol biaya operasional,
-dan praktis tidak bisa *down*. Untuk situs yang isinya jarang berubah, server
-hanya menambah hal yang bisa rusak.
+Scroll reveal murni CSS dipilih sesudah dua pendekatan gagal.
+Animasi JavaScript yang mulai dari opacity 0 ikut tertulis ke HTML
+hasil export, sehingga pengunjung tanpa JavaScript melihat halaman
+kosong di bawah hero. IntersectionObserver rapuh terhadap gulir
+cepat: diukur langsung, 25 dari 32 elemen tetap tersembunyi.
+`animation-timeline: view()` menghitung posisi dari gulir, bukan
+dari kejadian yang bisa terlewat; diuji lompat langsung ke dasar
+halaman, 0 dari 32 tersembunyi. Sesudah reveal pindah ke CSS,
+pustaka animasi tidak lagi dibutuhkan. Dependensi runtime tinggal
+empat: `next`, `react`, `react-dom`, `lucide-react`.
 
-### Scroll reveal murni CSS
+i18n tanpa dependensi: route `/[lang]`, `generateStaticParams`, dan
+kamus TypeScript biasa. Tipe kamus diturunkan dari versi Indonesia
+sebagai kontrak bentuk, jadi kunci yang tertinggal ketahuan saat
+build.
 
-Dua pendekatan sebelumnya gagal, dan cara gagalnya layak dicatat:
-
-1. **`initial={{opacity:0}}` milik Motion ikut tertulis ke HTML hasil export.**
-   Pengunjung tanpa JavaScript melihat halaman kosong di bawah hero. Teksnya
-   ada di DOM — mesin telusur aman, manusia tidak.
-2. **IntersectionObserver rapuh terhadap gulir cepat.** Diukur langsung:
-   menggulir cepat menyisakan **25 dari 32** elemen tetap tersembunyi;
-   dengan gulir pelan semuanya muncul. Observer hanya dipanggil saat status
-   perpotongan *berubah*, sehingga elemen yang melintasi viewport di antara
-   dua frame tidak pernah tercatat. Di HP, satu *flick* cukup meninggalkan
-   section kosong.
-
-`animation-timeline: view()` tidak punya keduanya — posisinya dihitung dari
-posisi gulir, bukan dari kejadian yang bisa terlewat. Dibungkus `@supports`,
-jadi peramban yang belum mendukung cukup menampilkan isinya tanpa animasi.
-Diuji pada kasus terburuk (lompat langsung ke dasar halaman): **0 dari 32
-tersembunyi**.
-
-### Tanpa pustaka animasi
-
-Setelah reveal pindah ke CSS, tidak ada lagi yang membutuhkannya. Dependensi
-runtime tinggal empat: `next`, `react`, `react-dom`, `lucide-react`.
-
-### i18n tanpa dependensi
-
-Route `/[lang]` + `generateStaticParams` + kamus TypeScript biasa
-([`content/i18n/`](content/i18n)). Versi Inggris **ditulis ulang**, bukan
-diterjemahkan kata per kata. Tipe kamus diturunkan dari versi Indonesia
-sebagai kontrak bentuk — kunci yang tertinggal ketahuan saat *build*.
-
-### Isi yang tidak dikarang
-
-Tidak ada testimonial, jumlah pengguna, klien, atau penghargaan. Angka yang
-tampil diverifikasi ke sumbernya. Proyek yang repositorinya privat ditulis apa
-adanya sebagai "Repositori privat" ketimbang menautkan halaman 404.
-
----
+Isi yang tidak dikarang: tidak ada testimonial, jumlah pengguna,
+klien, atau penghargaan. Angka yang tampil diverifikasi ke
+sumbernya saat ditulis. Proyek yang repositorinya privat ditulis
+apa adanya sebagai repositori privat, bukan menautkan halaman 404.
 
 ## Menjalankan
 
 ```bash
-npm install
+npm ci
 npm run dev            # http://localhost:3000 -> dialihkan ke /id/
 npm run lint
 npm run build          # menghasilkan out/
@@ -73,14 +81,14 @@ npm run build          # menghasilkan out/
 
 ```bash
 node tools/qa/tangkap.mjs <base> <keluar> <path> <skema> <lebar> <tinggi>
-node tools/qa/periksa.mjs https://app.flugel.my.id
+node tools/qa/periksa.mjs http://localhost:3000
 ```
 
-`tangkap.mjs` menangkap **per-viewport pada posisi gulir nyata**, bukan
-`fullPage` — `animation-timeline: view()` dihitung dari tinggi viewport,
-sehingga tangkapan `fullPage` memaksa viewport setinggi halaman dan membuat
-seluruh reveal terbaca "belum masuk rentang". Hasilnya halaman tampak kosong:
-artefak alat, bukan keadaan yang dilihat pengguna.
+`tangkap.mjs` menangkap per-viewport pada posisi gulir nyata, bukan
+`fullPage`, karena `animation-timeline: view()` dihitung dari
+tinggi viewport. Tangkapan `fullPage` membuat seluruh reveal
+terbaca belum masuk rentang dan halaman tampak kosong: artefak
+alat, bukan keadaan yang dilihat pengguna.
 
 `periksa.mjs` mengukur kontras di kedua tema dan memastikan
 `prefers-reduced-motion` benar-benar mematikan animasi.
@@ -91,10 +99,15 @@ artefak alat, bukan keadaan yang dilihat pengguna.
 ./tools/deploy.sh
 ```
 
-Lint → build → cadangkan situs hidup → sinkronkan → verifikasi **8 URL hidup**
-(bukan berkas lokal). Dua hal dijaga khusus: `.well-known/` tidak pernah
-dihapus (jalur ACME; menghapusnya memutus perpanjangan sertifikat dan baru
-ketahuan saat kedaluwarsa), dan `docs/` tidak pernah ikut terbit.
+Lint, build, cadangkan situs hidup, sinkronkan, lalu verifikasi
+URL hidup. Dua hal dijaga khusus: `.well-known/` tidak pernah
+dihapus (jalur ACME, menghapusnya memutus perpanjangan sertifikat)
+dan `docs/` tidak pernah ikut terbit.
+
+Perhatian: skrip deploy dan konfigurasi situs masih menunjuk
+domain lama yang sudah tidak berfungsi. Jangan jalankan deploy
+sebelum domain atau hosting baru diputuskan dan konfigurasi
+diperbarui menyeluruh.
 
 ## Struktur
 
@@ -106,3 +119,15 @@ content/i18n/        kamus id & en
 tools/deploy.sh      deploy + verifikasi
 tools/qa/            tangkapan layar & pemeriksaan kontras
 ```
+
+## Keamanan dan batasan
+
+Repo publik tanpa kredensial: tidak ada API key, token, atau kata
+sandi di tree repo. Kontak yang tampil di situs adalah kontak
+publik yang memang diterbitkan pemiliknya.
+
+Batasan jujur: situs belum live lagi sesudah domain lama mati,
+angka dan status proyek di isi portofolio adalah keadaan saat
+terakhir diukur Agustus 2026 dan perlu diukur ulang sebelum
+diterbitkan kembali, dan belum ada lisensi yang dipilih pemilik
+untuk repo ini.
